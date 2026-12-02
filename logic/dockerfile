@@ -1,0 +1,14 @@
+# from 
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+
+RUN addgroup -S app && adduser -S app -G app
+
+USER app
+
+COPY . .
+
+RUN go mod tidy
+
+CMD [ "go" "run" "." ]
